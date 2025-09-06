@@ -75,24 +75,25 @@ app.post('/appointmentsByDate', async (req, res) => {
   }
 });
 
-app.post('/addDoctor', (req,res)=>{
+app.post('/addDoctor', async(req,res)=>{
   const file = req.files.file;
   const name = req.body.name;
   const email = req.body.email;
-  const filePath = `${__dirname}/doctors/${file.name}`
+  // const filePath = `${__dirname}/doctors/${file.name}`;
 
-  file.mv(filePath, async(err)=>{
-    if(err){
-      console.log(err);
-      res.status(500).send({msg:'Failed to Upload image'})
-    }
-    const newImg = fs.readFileSync(filePath);
+  // file.mv(filePath, async(err)=>{
+  //   if(err){
+  //     console.log(err);
+  //     res.status(500).send({msg:'Failed to Upload image'})
+  //   }
+    // const newImg = fs.readFileSync(filePath);
+    const newImg = file.data;
     const encImg = newImg.toString('base64');
 
     const image = {
-      contentType: req.files.file.mimetype,
-      size: req.files.file.size,
-      img: Buffer(encImg, 'base64')
+      contentType: file.mimetype,
+      size: file.size,
+      img: Buffer.from(encImg, 'base64')
     }
 
     const doctor = await new Doctor({
@@ -101,13 +102,13 @@ app.post('/addDoctor', (req,res)=>{
       image
     });
     await doctor.save();
-    fs.remove(filePath, err=>{
-      if(err){
-        console.log(err)
-      }
+    // fs.remove(filePath, err=>{
+    //   if(err){
+    //     console.log(err)
+    //   }
       return res.send({name:file.name, path:`/${file.name}`})
-    })
-  })
+    // })
+  // })
     
 });
 
