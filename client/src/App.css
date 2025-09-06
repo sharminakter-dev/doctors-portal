@@ -1,0 +1,11 @@
+.text-brand{
+  color: #1CC7c1;
+}
+
+.btn-brand{
+  background-image: linear-gradient(75deg, #19D3AE, #0fcfec);
+}
+
+.btn-brand:hover{
+  color: white;
+}

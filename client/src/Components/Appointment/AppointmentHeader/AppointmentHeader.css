@@ -1,0 +1,6 @@
+.chair-bg{
+    background-image: url(../../../assets/images/bg.png);
+    height: 800px;
+    position: relative;
+    background-size: cover;
+}
