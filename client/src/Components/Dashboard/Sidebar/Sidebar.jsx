@@ -11,10 +11,11 @@ const Sidebar = () => {
     const [userInfo, setUserInfo] = useContext(UserContext);
     const [isDoctor, setIsDoctor] = useState(false);
     const navigate = useNavigate()
-
+    const API_URL = import.meta.env.VITE_API_URL;
+    
     useEffect(()=>{
         if (!userInfo?.user?.email) return
-        fetch('http://localhost:3000/isDoctor',{
+        fetch('${API_URL}/isDoctor',{
             method: 'POST',
             headers: {'content-type':'application/json'},
             body: JSON.stringify({email: userInfo?.user?.email})

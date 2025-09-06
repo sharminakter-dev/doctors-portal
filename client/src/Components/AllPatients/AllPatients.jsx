@@ -6,9 +6,9 @@ const AllPatients = () => {
     const [appointments, setAppointments] = useState([]);
     const [userInfo, ] = useContext(UserContext);
     const [isDoctor, setIsDoctor] = useState(false);
-
+    const API_URL = import.meta.env.VITE_API_URL;
     useEffect(()=>{
-            fetch('http://localhost:3000/isDoctor',{
+            fetch('${API_URL}/isDoctor',{
                 method: 'POST',
                 headers: {'content-type':'application/json'},
                 body: JSON.stringify({email: userInfo.user.email})
@@ -18,7 +18,7 @@ const AllPatients = () => {
         },[]);
 
     useEffect(()=>{
-        fetch(`http://localhost:3000/appointments`)
+        fetch(`${API_URL}/appointments`)
         .then(res=>res.json())
         .then(data=>setAppointments(data))
     },[]);

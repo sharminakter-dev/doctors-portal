@@ -4,13 +4,14 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPhone } from '@fortawesome/free-solid-svg-icons';
 
 const Doctor = ({doctor}) => {
+    const API_URL = import.meta.env.VITE_API_URL;
     return (
         <div>
             {
                 doctor.image?
                 <img src={`data:image/jpeg;base64,${doctor.image.img}`} height='300px' alt="doctor" />
                 :
-                <img src={`http://localhost:3000/${doctor.img}`} height='300px' alt="doctor" />
+                <img src={`${API_URL}/${doctor.img}`} height='300px' alt="doctor" />
              }
             
             <h5>{doctor.name}</h5>

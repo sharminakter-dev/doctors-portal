@@ -19,7 +19,7 @@ Modal.setAppElement('#root');
 
 
 const AppointmentForm = ({modalIsOpen, closeModal, appointmentOn, date}) => {
-
+    const API_URL = import.meta.env.VITE_API_URL;
     // react hook form
     const {
         register,
@@ -33,7 +33,7 @@ const AppointmentForm = ({modalIsOpen, closeModal, appointmentOn, date}) => {
         data.date = date.toDateString();
         data.created = new Date()
 
-        fetch(`http://localhost:3000/addAppointment`,{
+        fetch(`${API_URL}/addAppointment`,{
             method:'POST',
             headers: {'content-type' : 'application/json'},
             body: JSON.stringify(data)

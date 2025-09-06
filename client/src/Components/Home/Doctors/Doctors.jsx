@@ -4,10 +4,12 @@ import Doctor from '../Doctor/Doctor';
 const Doctors = () => {
 
     const items = [1, 2, 3]; 
-    const [doctors, setDoctors] = useState([])
+    const [doctors, setDoctors] = useState([]);
+    const API_URL = import.meta.env.VITE_API_URL;
+    // console.log(API_URL)
 
     useEffect(()=>{
-         fetch(`http://localhost:3000/doctors`)
+         fetch(`${API_URL}/doctors`)
         .then(res=>res.json())
         .then(data=>setDoctors(data))
     },[]);

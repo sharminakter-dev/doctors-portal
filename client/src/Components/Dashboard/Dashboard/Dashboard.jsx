@@ -10,12 +10,12 @@ const Dashboard = () => {
     const [appointments, setAppointments] = useState([]);
     const [userInfo, ] =useContext(UserContext);
     // console.log(userInfo)
-
+    const API_URL = import.meta.env.VITE_API_URL;
 
     const handleDateChange =(date)=>{
         setselectedDate(date);
            
-        fetch(`http://localhost:3000/appointmentsByDate`,{
+        fetch(`${API_URL}/appointmentsByDate`,{
             method:'POST',
             headers: {'content-type':'application/json'},
             body: JSON.stringify(

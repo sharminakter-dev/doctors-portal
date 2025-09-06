@@ -5,6 +5,7 @@ import Sidebar from '../../Dashboard/Sidebar/Sidebar';
 const AddDoctor = () => {   
     const [info, setInfo] = useState({});
     const [file, setFile] = useState(null)
+    const API_URL = import.meta.env.VITE_API_URL;
 
     const handleBlur = (e)=>{
         const newInfo = {...info};
@@ -24,7 +25,7 @@ const AddDoctor = () => {
         formData.append('name', info.name);
         formData.append('email', info.email);
       
-        fetch('http://localhost:3000/addDoctor',{
+        fetch(`${API_URL}/addDoctor`,{
             method: 'POST',
             body: formData 
         })
